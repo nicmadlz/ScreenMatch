@@ -1,8 +1,6 @@
 package br.com.alura.screenmatch;
 
-import br.com.alura.screenmatch.model.DadosSerie;
-import br.com.alura.screenmatch.service.ConsumoAPI;
-import br.com.alura.screenmatch.service.ConverteDados;
+import br.com.alura.screenmatch.principal.Principal;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -10,21 +8,13 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @SpringBootApplication
 public class ScreenmatchApplication implements CommandLineRunner {
 
-	public static void main(String[] args) {
-		SpringApplication.run(ScreenmatchApplication.class, args);
-	}
+    public static void main(String[] args) {
+        SpringApplication.run(ScreenmatchApplication.class, args);
+    }
 
     @Override
     public void run(String... args) throws Exception {
-        ConsumoAPI consumoAPI = new ConsumoAPI();
-        //O var invés de String não muda nada, só serve para evitar diversos Strings no projeto.
-        var json = consumoAPI.obterDados("https://www.omdbapi.com/?t=gilmore_girls&apikey=d7d28a06");
-        System.out.println(json);
-
-        ConverteDados conversos = new ConverteDados();
-        DadosSerie dados = conversos.obterDados(json,DadosSerie.class);
-        System.out.println(dados);
-
-
+        Principal principal = new Principal();
+        principal.exibeMenu();
     }
 }
